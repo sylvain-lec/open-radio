@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 const rest=groups.find(g=>g.id==='REST');
 const stations=groups.flatMap(group=>group.items.map(([name,url,stream],index)=>({name,url,stream,group,index})));
-const shuffleStations=stations.filter(station=>station.group===rest || station.group.id==='MEUH' || station.name==='WFMU (New Jersey)');
+const extraStations=stations.filter(station=>station.group===rest);
 const byName=new Map(stations.map(station=>[station.name,station]));
 function stationName(name){
   return typeof name==='string'?name.replace(/^RP /,'Paradise '):name;
@@ -164,7 +164,7 @@ function toggleFavorite(){
 }
 function shuffle(){
   if(active!=='SHUFFLE')shuffleOrigin=tuned;
-  if(!remaining.length)remaining=shuffleStations.map(station=>station.name);
+  if(!remaining.length)remaining=extraStations.map(station=>station.name);
   const choices=remaining.filter(name=>name!==lastShuffle && name!==tuned?.name);
   const pool=choices.length?choices:remaining;
   lastShuffle=pool[Math.floor(Math.random()*pool.length)];
@@ -353,7 +353,8 @@ function browse(steps=0){
   cursor=(cursor+steps+browseList.length)%browseList.length;
   const station=browseList[cursor];
   knob.setAttribute('aria-pressed','true');
-  $('station').textContent=(browseList===stations?'All stations':station.group.id)+' · '+(cursor+1)+' / '+browseList.length;
+  const label=browseList===stations?'All stations':browseList===extraStations?'Extra stations':station.group.id;
+  $('station').textContent=label+' · '+(cursor+1)+' / '+browseList.length;
   $('artist').textContent=favorites.includes(station.name)?'★':'';
   $('track').textContent=station.name;
 }
@@ -376,7 +377,11 @@ async function holdBrowse(){
   if(cursor!==null || historyPreview)return cancelBrowse();
   if(compact && shuffleOrigin)return undoShuffle();
   const service=tracklistService();
-  if(!service || player.paused)return browse();
+  if(!service || player.paused){
+    browseList=extraStations;
+    cursor=Math.max(0,extraStations.indexOf(tuned));
+    return browse();
+  }
   clearTimeout(overlayTimer);
   const preview={service,index:0,tracks:[]};
   historyPreview=preview;

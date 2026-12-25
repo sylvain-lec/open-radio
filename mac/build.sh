@@ -60,7 +60,7 @@ with open(sys.argv[1], 'wb') as file:
         'CFBundleName': 'Open Radio', 'CFBundleDisplayName': 'Open Radio',
         'CFBundleIdentifier': 'local.openradio.desktop', 'CFBundleExecutable': 'OpenRadio',
         'CFBundleIconFile': 'Radio.icns', 'CFBundlePackageType': 'APPL',
-        'CFBundleVersion': '1', 'CFBundleShortVersionString': '0.2.1',
+        'CFBundleVersion': '2', 'CFBundleShortVersionString': '0.2.2',
         'NSHighResolutionCapable': True, 'NSAppTransportSecurity': {'NSAllowsLocalNetworking': True},
     }
     if sys.argv[2]:
