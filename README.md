@@ -6,7 +6,7 @@ Homebrew packages or Python virtual environment are needed for this version.
 
 ## Station playback
 
-All 61 stations use the URLs in `web/station-adapter.js`. Selecting a station
+All 75 stations use the URLs in `web/station-adapter.js`. Selecting a station
 starts playback in the browser. Reloading restores the selection without
 autoplay. Press a station preset or confirm a station with Browse to play.
 
@@ -16,7 +16,15 @@ playlist and requires a browser with native HLS playback, such as Safari.
 The display shows the station, artist and track when available.
 See [Station setup](STATION-SETUP.md).
 
-## Start on Mac
+## Download for Mac
+
+On macOS 13 or later, download the ZIP from [GitHub Releases](https://github.com/sylvain-lec/open-radio/releases/latest).
+Choose **arm64** for Apple silicon or **x86_64** for Intel. Double-click the ZIP,
+drag **Open Radio.app** to Applications and open it. The app includes Python
+and stores its library in `~/Library/Application Support/Open Radio`.
+The builds use ad hoc signatures without Apple notarization. Gatekeeper may block opening them.
+
+## Run from the source folder
 
 Open **Open Radio.app** in your Applications folder. Drag it to the app
 side of the Dock for quick access. It starts the local server on port 8000
@@ -41,11 +49,12 @@ http://127.0.0.1:8001.
 
 - Press **Open Radio** to switch between 10 and 8 keys. The **i** button opens the control guide. Both layouts
   have a dedicated MEUH key and place MIXES immediately after NTS. The
-  10-key layout adds KIOSK and SAVE. In the 8-key layout, hold the volume
+  10-key layout adds SHUFFLE and SAVE. In the 8-key layout, hold the volume
   knob for 600 ms to save instead. A short press still toggles mute.
-- Press NTS, MIXES, NOVA, FIP or Paradise to tune in. Repeat a press to cycle
-  through that group's stations. Hold any of these five presets for 600 ms
+- Press NTS, MIXES, NOVA, FIP, LYL or Paradise to tune in. Repeat a press to cycle
+  through that group's stations. Hold any of these six presets for 600 ms
   to tune its first channel, even when another group is active.
+- LYL starts with Lyon and cycles through 14 [Atmospheres](https://lyl.live/atmospheres?view=all).
 - NOVA cycles through [Radio Nova's 10 stations](https://www.nova.fr/radios).
   Paradise cycles through [Radio Paradise's 11 channels](https://radioparadise.com/listen/stream-links).
   Paradise uses FLAC where available and supported, with AAC for other browsers
@@ -53,11 +62,11 @@ http://127.0.0.1:8001.
 - Press FAVS to recall the last favorite, then press again to cycle through
   favorites. Hold for 600 ms to add or remove the current station. The star
   marks favorites. The initial list includes Radio Meuh, Worldwide FM, Dublab and Kiosk Radio.
-- Press SHUFFLE to try one of the 17 stations outside the five dedicated
-  groups, including Radio Meuh. Each station appears once per round. Playback stays there until
-  you switch. Hold SHUFFLE to return to the station before the first shuffle.
+- Press SHUFFLE on 10 keys or double-tap Browse on 8 keys to try one of 16
+  stations, including Radio Meuh and Kiosk Radio. Each appears once per round.
+  Hold the same control to return to the station before the first shuffle.
 - Press Browse to preview the current group, then turn to move through its
-  stations. Turn directly from playback to preview all 61 stations. Press
+  stations. Turn directly from playback to preview all 75 stations. Press
   to confirm or hold to cancel. Scroll over the knob or use arrow keys to
   turn it. Escape cancels a preview.
 - During Nova or Paradise playback, hold Browse to see recent tracks.

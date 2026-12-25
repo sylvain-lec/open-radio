@@ -39,13 +39,20 @@ final class RadioApp: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKU
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
 
-        guard let project = Bundle.main.object(forInfoDictionaryKey: "RadioProject") as? String,
-              let python = Bundle.main.object(forInfoDictionaryKey: "RadioPython") as? String else {
+        let resources = Bundle.main.resourceURL!
+        if let project = Bundle.main.object(forInfoDictionaryKey: "RadioProject") as? String,
+           let python = Bundle.main.object(forInfoDictionaryKey: "RadioPython") as? String {
+            server.currentDirectoryURL = URL(fileURLWithPath: project)
+            server.executableURL = URL(fileURLWithPath: python)
+            server.arguments = ["-u", "server.py"]
+        } else if let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
+            server.currentDirectoryURL = resources.appendingPathComponent("radio")
+            server.executableURL = resources.appendingPathComponent("python/bin/python3")
+            server.arguments = ["-B", "-s", "-u", "server.py", "--data-dir",
+                                support.appendingPathComponent("Open Radio").path]
+        } else {
             return fail("Missing Open Radio configuration.")
         }
-        server.currentDirectoryURL = URL(fileURLWithPath: project)
-        server.executableURL = URL(fileURLWithPath: python)
-        server.arguments = ["-u", "server.py"]
         let output = Pipe()
         server.standardOutput = output
         server.standardError = FileHandle.nullDevice

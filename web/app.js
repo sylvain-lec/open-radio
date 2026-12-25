@@ -286,7 +286,7 @@ for(const group of groups){
 }
 presetButtons.set('FAVS',addPreset('FAVS',cycleFavorites,toggleFavorite,'Hold to add or remove this station'));
 presetButtons.set('SHUFFLE',addPreset('SHUFFLE',shuffle,undoShuffle,'Hold to return to the previous station'));
-for(const [id,name] of [['MEUH','Radio Meuh'],['KIOSK','Kiosk Radio']]){
+for(const [id,name] of [['MEUH','Radio Meuh']]){
   const button=addPreset(id,()=>tune(byName.get(name)),null,'Tune '+name);
   button.dataset.station=name;
   presetButtons.set(id,button);
@@ -298,14 +298,15 @@ save.onclick=saveCurrent;
 presetButtons.set('SAVE',save);
 
 function setLayout(){
-  const order=compact?['FIP','MEUH','NOVA','NTS','MIXES','Paradise','FAVS','SHUFFLE']:
-    ['FIP','KIOSK','MEUH','NOVA','NTS','MIXES','Paradise','FAVS','SHUFFLE','SAVE'];
+  const order=compact?['FIP','LYL','MEUH','NOVA','NTS','MIXES','Paradise','FAVS']:
+    ['FIP','LYL','MEUH','NOVA','NTS','MIXES','Paradise','FAVS','SHUFFLE','SAVE'];
   $('presets').classList.toggle('ten',!compact);
   $('presets').replaceChildren(...order.map(key=>presetButtons.get(key)));
   $('layoutInfo').textContent=(compact?'8 keys':'10 keys')+' · Press Open Radio to switch layouts.';
   $('titleButton').setAttribute('aria-label','Open Radio, switch to '+(compact?10:8)+' keys');
   $('gestures').textContent=(compact?'Hold Volume to save. ':'Press SAVE to save. ')+
-    'Hold a station preset for its first channel. Hold FAVS to add or remove a station. Hold SHUFFLE to go back.';
+    'Hold a station preset for its first channel. Hold FAVS to add or remove a station. '+
+    (compact?'Double-tap Browse to shuffle. Hold Browse after shuffling to go back.':'Hold SHUFFLE to go back.');
   volumeKnob.classList.toggle('saveOnHold',compact);
   $('saveHeart').hidden=!compact;
   syncVolumeUI();
@@ -320,14 +321,16 @@ $('infoButton').onclick=()=>$('infoDialog').showModal();
 $('closeInfo').onclick=()=>$('infoDialog').close();
 setLayout();
 const knob=$('selectKnob');
-let browseAngle=0;
+let browseAngle=0, firstTap=0;
 function closeBrowser(){
+  firstTap=0;
   cursor=null;
   browseList=null;
   historyPreview=null;
   knob.setAttribute('aria-pressed','false');
 }
 function browse(steps=0){
+  firstTap=0;
   clearTimeout(overlayTimer);
   browseAngle+=steps*30;
   knob.style.setProperty('--turn',browseAngle+'deg');
@@ -356,7 +359,10 @@ function browse(steps=0){
 }
 function confirmStation(){
   if(historyPreview)cancelBrowse();
-  else if(cursor===null)browse();
+  else if(cursor===null){
+    browse();
+    if(compact)firstTap=performance.now();
+  }else if(compact && firstTap && performance.now()-firstTap<350)shuffle();
   else tune(browseList[cursor]);
 }
 function cancelBrowse(){
@@ -368,6 +374,7 @@ function trackTime(service,time){
 }
 async function holdBrowse(){
   if(cursor!==null || historyPreview)return cancelBrowse();
+  if(compact && shuffleOrigin)return undoShuffle();
   const service=tracklistService();
   if(!service || player.paused)return browse();
   clearTimeout(overlayTimer);
