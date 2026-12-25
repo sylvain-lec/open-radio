@@ -1,4 +1,6 @@
-# Open Radio — 0.2.1
+# Open Radio
+
+![Open Radio in the 10-key layout with Radio Meuh selected](open-radio.png)
 
 A local, dependency-free radio companion and music discovery notebook. Built with
 Python, SQLite and a responsive browser interface. No NAS, Raspberry Pi, Docker,
@@ -6,7 +8,7 @@ Homebrew packages or Python virtual environment are needed for this version.
 
 ## Station playback
 
-All 75 stations use the URLs in `web/station-adapter.js`. Selecting a station
+All 78 stations use the URLs in `web/station-adapter.js`. Selecting a station
 starts playback in the browser. Reloading restores the selection without
 autoplay. Press a station preset or confirm a station with Browse to play.
 
@@ -48,15 +50,17 @@ http://127.0.0.1:8001.
 ## Everyday use
 
 - Press **Open Radio** to switch between 10 and 8 keys. The **i** button opens the control guide. Both layouts
-  have a dedicated MEUH key and place MIXES immediately after NTS. The
+  list FIP, LYL, MEUH, NOVA, NTS, RP and WFMU before FAVS. The
   10-key layout adds SHUFFLE and SAVE. In the 8-key layout, hold the volume
   knob for 600 ms to save instead. A short press still toggles mute.
-- Press NTS, MIXES, NOVA, FIP, LYL or Paradise to tune in. Repeat a press to cycle
+- Press NTS, NOVA, FIP, LYL, RP or WFMU to tune in. Repeat a press to cycle
   through that group's stations. Hold any of these six presets for 600 ms
   to tune its first channel, even when another group is active.
+- NTS cycles through NTS 1, NTS 2 and the 16 Infinite Mixtapes. Hold NTS to return to NTS 1.
+- [WFMU](https://wfmu.org/) cycles through Freeform, Rock'n'Soul Radio, Give the Drummer Radio and Sheena's Jungle Room.
 - LYL starts with Lyon and cycles through 14 [Atmospheres](https://lyl.live/atmospheres?view=all).
 - NOVA cycles through [Radio Nova's 10 stations](https://www.nova.fr/radios).
-  Paradise cycles through [Radio Paradise's 11 channels](https://radioparadise.com/listen/stream-links).
+  RP cycles through [Radio Paradise's 11 channels](https://radioparadise.com/listen/stream-links).
   Paradise uses FLAC where available and supported, with AAC for other browsers
   and Sanctuary. Each channel appears once regardless of audio format.
 - Press FAVS to recall the last favorite, then press again to cycle through
@@ -66,7 +70,7 @@ http://127.0.0.1:8001.
   stations, including Radio Meuh and Kiosk Radio. Each appears once per round.
   Hold the same control to return to the station before the first shuffle.
 - Press Browse to preview the current group, then turn to move through its
-  stations. Turn directly from playback to preview all 75 stations. Press
+  stations. Turn directly from playback to preview all 78 stations. Press
   to confirm or hold to cancel. Scroll over the knob or use arrow keys to
   turn it. Escape cancels a preview.
 - During Nova or Paradise playback, hold Browse to see recent tracks.
@@ -222,7 +226,7 @@ and migration of the previous SQLite schema. Python 3.12 was tested.
 
 ### Manual acceptance check
 
-1. Try repeated NTS/MIXES presets, knob browsing, FAVS, SHUFFLE and reload.
+1. Try repeated NTS and WFMU presets, knob browsing, FAVS, SHUFFLE and reload.
 2. Save a station bookmark.
 3. Edit it into a track in Discoveries, search and filter the library.
 4. Export the library, remove the test entry, then import the JSON.

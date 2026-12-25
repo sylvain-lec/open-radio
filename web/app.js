@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 const rest=groups.find(g=>g.id==='REST');
 const stations=groups.flatMap(group=>group.items.map(([name,url,stream],index)=>({name,url,stream,group,index})));
-const shuffleStations=stations.filter(station=>station.group===rest || station.group.id==='MEUH');
+const shuffleStations=stations.filter(station=>station.group===rest || station.group.id==='MEUH' || station.name==='WFMU (New Jersey)');
 const byName=new Map(stations.map(station=>[station.name,station]));
 function stationName(name){
   return typeof name==='string'?name.replace(/^RP /,'Paradise '):name;
@@ -271,7 +271,7 @@ function bindPress(button,press,hold,turn){
 }
 function addPreset(id,press,hold,description){
   const button=document.createElement('button');
-  button.textContent=id;
+  button.textContent=id==='Paradise'?'RP':id;
   if(id==='Paradise')button.setAttribute('aria-label','Radio Paradise');
   button.dataset.id=id;
   button.title=description;
@@ -298,8 +298,8 @@ save.onclick=saveCurrent;
 presetButtons.set('SAVE',save);
 
 function setLayout(){
-  const order=compact?['FIP','LYL','MEUH','NOVA','NTS','MIXES','Paradise','FAVS']:
-    ['FIP','LYL','MEUH','NOVA','NTS','MIXES','Paradise','FAVS','SHUFFLE','SAVE'];
+  const order=['FIP','LYL','MEUH','NOVA','NTS','Paradise','WFMU','FAVS'];
+  if(!compact)order.push('SHUFFLE','SAVE');
   $('presets').classList.toggle('ten',!compact);
   $('presets').replaceChildren(...order.map(key=>presetButtons.get(key)));
   $('layoutInfo').textContent=(compact?'8 keys':'10 keys')+' · Press Open Radio to switch layouts.';
@@ -728,9 +728,15 @@ $('importFile').onchange=async()=>{
 $('export').disabled=true;
 const savedMode=readPref('active','MEUH');
 if(savedMode==='RP' && indices.Paradise===undefined)indices.Paradise=indices.RP;
-const savedGroup=groups.find(g=>g.id===(savedMode==='RP'?'Paradise':savedMode)) || groups[2];
+const savedGroupId={RP:'Paradise',MIXES:'NTS'}[savedMode] || savedMode;
+const savedGroup=groups.find(g=>g.id===savedGroupId) || byName.get('Radio Meuh').group;
+if(savedMode==='MIXES' && Number.isInteger(indices.MIXES) && indices.MIXES>=0){
+  indices.NTS=indices.MIXES+2;
+}
+const fallbackName=savedMode==='REST' && indices.REST===13?'WFMU (New Jersey)':
+  savedMode==='REST' && indices.REST===14?'Kiosk Radio':savedGroup.items[selectedIndex(savedGroup)][0];
 const savedName=savedMode==='WORLD'?rest.items[indices.WORLD]?.[0]:
-  savedMode==='KIOSK'?'Kiosk Radio':readPref('station',savedGroup.items[selectedIndex(savedGroup)][0]);
+  savedMode==='KIOSK'?'Kiosk Radio':readPref('station',fallbackName);
 const initial=byName.get(stationName(savedName))||byName.get('Radio Meuh');
 // Capture legacy values before the first render writes the local fallback.
 const legacy=readPref('favorites',null)!==null || readPref('active',null)!==null;

@@ -1,7 +1,7 @@
 'use strict';
 const groups = [
-  {id:'NTS',items:[['NTS 1','https://www.nts.live/','https://stream-relay-geo.ntslive.net/stream?client=direct'],['NTS 2','https://www.nts.live/','https://stream-relay-geo.ntslive.net/stream2?client=direct']]},
-  {id:'MIXES',items:[['Slow Focus','https://www.nts.live/infinite-mixtapes','https://stream-mixtape-geo.ntslive.net/mixtape?client=direct'],['Island Time','https://www.nts.live/infinite-mixtapes','https://stream-mixtape-geo.ntslive.net/mixtape21?client=direct'],['The Tube','https://www.nts.live/infinite-mixtapes','https://stream-mixtape-geo.ntslive.net/mixtape26?client=direct'],
+  {id:'NTS',items:[['NTS 1','https://www.nts.live/','https://stream-relay-geo.ntslive.net/stream?client=direct'],['NTS 2','https://www.nts.live/','https://stream-relay-geo.ntslive.net/stream2?client=direct'],
+    ['Slow Focus','https://www.nts.live/infinite-mixtapes','https://stream-mixtape-geo.ntslive.net/mixtape?client=direct'],['Island Time','https://www.nts.live/infinite-mixtapes','https://stream-mixtape-geo.ntslive.net/mixtape21?client=direct'],['The Tube','https://www.nts.live/infinite-mixtapes','https://stream-mixtape-geo.ntslive.net/mixtape26?client=direct'],
     ['Poolside','https://www.nts.live/infinite-mixtapes','https://stream-mixtape-geo.ntslive.net/mixtape4?client=direct'],
     ['Low Key','https://www.nts.live/infinite-mixtapes','https://stream-mixtape-geo.ntslive.net/mixtape2?client=direct'],
     ['Memory Lane','https://www.nts.live/infinite-mixtapes','https://stream-mixtape-geo.ntslive.net/mixtape6?client=direct'],
@@ -59,6 +59,12 @@ const groups = [
     ["LYL Sunsets, Roses and Saxs", "https://lyl.live/atmospheres?view=all", "https://icecast.lyl.live/atmospheres/uiyhapxboyacztn26rk54njy"],
     ["LYL Free and Experimental Musics", "https://lyl.live/atmospheres?view=all", "https://icecast.lyl.live/atmospheres/f4e21iqyk82hk7fadxm09agw"],
     ["LYL Emo clouds and Nowness", "https://lyl.live/atmospheres?view=all", "https://icecast.lyl.live/atmospheres/aqd8ocrpc1ys0b8je616nq4a"]]},
+  {id:'WFMU',items:[
+    ['WFMU (New Jersey)','','https://stream0.wfmu.org/freeform-128k'],
+    ["WFMU Rock'n'Soul Radio",'https://wfmu.org/rocknsoulradio','https://stream2.wfmu.org/rocknsoul'],
+    ['WFMU Give the Drummer Radio','https://wfmu.org/','https://stream0.wfmu.org/drummer'],
+    ["WFMU Sheena's Jungle Room",'https://wfmu.org/','https://stream0.wfmu.org/sheena']
+  ]},
   {id:'REST',items:[['Worldwide FM','https://worldwidefm.net/','https://worldwide-fm.radiocult.fm/stream'],['Dublab','https://www.dublab.com/','https://dublab.out.airtime.pro/dublab_a'],
     ['DO!!YOU!!!RADIO (London)','','https://doyouworld.out.airtime.pro/doyouworld_a'],
     ['Refuge Worldwide (Berlin)','','https://streaming.radio.co/s3699c5e49/listen'],
@@ -71,7 +77,7 @@ const groups = [
     ['Radio alHara (Bethlehem)','','https://stream.radioalhara.net/ra'],
     ['n10.as (Montreal)','','https://n10as.radiocult.fm/stream'],
     ['KEXP (Seattle)','','https://kexp.streamguys1.com/kexp160.aac'],
-    ['WFMU (New Jersey)','','https://stream0.wfmu.org/freeform-128k'],['Kiosk Radio','https://kioskradio.com/','https://kioskradiobxl.out.airtime.pro/kioskradiobxl_b']]}
+    ['Kiosk Radio','https://kioskradio.com/','https://kioskradiobxl.out.airtime.pro/kioskradiobxl_b']]}
 ];
 async function stationMetadata(source, signal) {
   const response = await fetch(source, {method: 'HEAD', signal, credentials: 'omit'});
