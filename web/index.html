@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f1ea"><title>Open Radio</title><link rel="stylesheet" href="style.css?v=12"></head>
+<body><main><header><div class="brand"><h1><button id="titleButton" type="button" title="Switch preset layout">Open Radio</button></h1>
+<button id="infoButton" type="button" aria-label="Radio controls" aria-haspopup="dialog" aria-controls="infoDialog">i</button></div><nav aria-label="Views"><button id="radioTab" aria-pressed="true">Radio</button><button id="libraryTab" aria-pressed="false">Discoveries <span id="count"></span></button></nav></header>
+<section id="radio"><div class="device"><div class="controls">
+<div class="side"><button class="knob" id="volumeKnob" aria-label="Mute player" aria-pressed="false" title="Turn to adjust volume, press to mute"><span aria-hidden="true" class="heart" id="saveHeart" hidden>♥</span></button><span class="knob-label" id="volumeSettings">Volume</span></div>
+<div class="screen" aria-live="polite">
+<small id="station"></small><span id="artist"></span><strong id="track"></strong>
+</div>
+<div class="side"><button class="knob" id="selectKnob" aria-label="Browse stations" title="Turn for all stations, press for the current group, hold to cancel" aria-pressed="false"></button><label>Browse</label></div>
+</div><div class="presets" id="presets"></div>
+</div>
+<audio id="audio" hidden></audio>
+<p id="status" class="sr-only" role="status"></p>
+</section>
+<dialog id="infoDialog" aria-labelledby="infoHeading">
+<div class="libraryHeader"><h2 id="infoHeading">Radio controls</h2><button id="closeInfo">Close</button></div>
+<p id="layoutInfo"></p>
+<p id="gestures"></p>
+<p>Drag either knob up or right to increase or advance. Drag down or left to reverse. Press Volume to mute.</p>
+<p>Press Browse to open the current group. Turn directly from playback to browse all stations. Turn to preview, press to confirm, or hold to cancel.</p>
+<p>On Nova or Paradise, hold Browse during playback for recent tracks. Turn to see earlier plays and press to return.</p>
+</dialog>
+<section id="library" hidden><div class="libraryHeader"><h2>Music discoveries</h2><div class="actions"><button id="import">Import JSON</button><button id="export">Export JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></div><div class="filters"><label for="search">Search discoveries</label><input id="search" type="search" placeholder="Artist, track, station or notes"><label for="filter">Show</label><select id="filter"><option value="all">All discoveries</option><option value="tracks">Tracks</option><option value="bookmarks">Bookmarks</option></select></div><p id="libraryStatus" role="status"></p><div id="entries"></div></section>
+<dialog id="editDialog"><form id="editForm"><h2>Edit discovery</h2><label>Source<input name="source" required maxlength="1000"></label><label>Artist<input name="artist" maxlength="1000"></label><label>Track<input name="title" maxlength="1000"></label><label>Link<input name="source_url" type="url" maxlength="2048"></label><label>Notes<input name="context" maxlength="1000"></label><p id="editError" role="alert"></p><div class="actions"><button id="cancelEdit" type="button">Cancel</button><button id="saveEdit" type="submit">Save changes</button></div></form></dialog>
+<dialog id="historyDialog" aria-labelledby="historyHeading">
+<div class="libraryHeader"><h2 id="historyHeading">Tracklist</h2><button id="closeHistory">Close</button></div>
+<p id="historyStatus" role="status"></p>
+<a id="historyLink" target="_blank" rel="noopener noreferrer" hidden>Full history on Nova ↗</a>
+<div id="historyTracks"></div>
+</dialog>
+<dialog id="ntsDialog">
+<form id="ntsForm">
+<h2>NTS tracklist</h2>
+<p id="ntsBookmark"></p>
+<label>Episode link<input id="ntsLink" type="url" maxlength="2048" placeholder="https://www.nts.live/shows/…/episodes/…"></label>
+<label>Time in episode (optional)<input id="ntsPosition" placeholder="mm:ss or h:mm:ss" inputmode="text"></label>
+<p id="ntsStatus" role="status"></p>
+<div class="actions"><button type="button" id="closeNts">Close</button><button id="loadNts">Find tracks</button></div>
+</form>
+<div id="ntsTracks"></div>
+</dialog>
+</main><script src="station-adapter.js?v=10"></script><script src="app.js?v=13"></script></body></html>
