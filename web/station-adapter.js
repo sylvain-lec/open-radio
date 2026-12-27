@@ -77,6 +77,9 @@ const groups = [
     ['Radio alHara (Bethlehem)','','https://stream.radioalhara.net/ra'],
     ['n10.as (Montreal)','','https://n10as.radiocult.fm/stream'],
     ['KEXP (Seattle)','','https://kexp.streamguys1.com/kexp160.aac'],
+    ['WEFUNK Radio','https://www.wefunkradio.com/radio/play','https://s-17.wefunkradio.com:8443/wefunk64.mp3'],
+    ['Vintage Obscura Radio','https://vintageobscura.net/','https://radio.vintageobscura.net/stream'],
+    ['CKUT 90.3 FM','https://ckut.ca/listen-live/','https://delray.ckut.ca:8001/903fm-192-stereo'],
     ['Kiosk Radio','https://kioskradio.com/','https://kioskradiobxl.out.airtime.pro/kioskradiobxl_b']]}
 ];
 async function stationMetadata(source, signal) {

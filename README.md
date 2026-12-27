@@ -8,7 +8,7 @@ Homebrew packages or Python virtual environment are needed for this version.
 
 ## Station playback
 
-All 78 stations use the URLs in `web/station-adapter.js`. Selecting a station
+All 81 stations use the URLs in `web/station-adapter.js`. Selecting a station
 starts playback in the browser. Reloading restores the selection without
 autoplay. Press a station preset or confirm a station with Browse to play.
 
@@ -67,15 +67,15 @@ http://127.0.0.1:8001.
   favorites. Hold for 600 ms to add or remove the current station. The star
   marks favorites. The initial list includes Radio Meuh, Worldwide FM, Dublab and Kiosk Radio.
 - Press SHUFFLE on 10 keys or double-tap Browse on 8 keys to shuffle across
-  the 14 stations without a dedicated preset, including Kiosk Radio.
+  the 17 stations without a dedicated preset, including Kiosk Radio.
   Each appears once per round.
   Hold the same control to return to the station before the first shuffle.
 - Press Browse to preview the current group, then turn to move through its
-  stations. Turn directly from playback to preview all 78 stations. Press
+  stations. Turn directly from playback to preview all 81 stations. Press
   to confirm or hold to cancel. Scroll over the knob or use arrow keys to
   turn it. Escape cancels a preview.
 - Hold Browse until Extra stations appears. Release, then turn through the
-  14 stations in Shuffle. Press Browse to confirm.
+  17 stations in Shuffle. Press Browse to confirm.
 - During Nova or Paradise playback, hold Browse to see recent tracks.
   Turn for earlier plays and press to return to the station.
 - With a keyboard, use Enter or Space for a press or hold. Volume and mute stay local.
