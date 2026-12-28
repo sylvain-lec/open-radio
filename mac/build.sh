@@ -38,7 +38,7 @@ if [[ ${1:-} == --portable ]]; then
 else
     pythonPath="$python"
 fi
-swiftc "${target[@]}" -module-cache-path "/private/tmp/openradio-swift-cache" mac/OpenRadio.swift -o "$contents/MacOS/OpenRadio"
+swiftc ${target[@]+"${target[@]}"} -module-cache-path "/private/tmp/openradio-swift-cache" mac/OpenRadio.swift -o "$contents/MacOS/OpenRadio"
 swiftc -module-cache-path "/private/tmp/openradio-swift-cache" mac/Icon.swift -o "$build/draw-icon"
 "$build/draw-icon" "$build/Radio.iconset"
 "$python" - "$build/Radio.iconset" "$contents/Resources/Radio.icns" <<'PY'
@@ -60,7 +60,7 @@ with open(sys.argv[1], 'wb') as file:
         'CFBundleName': 'Open Radio', 'CFBundleDisplayName': 'Open Radio',
         'CFBundleIdentifier': 'local.openradio.desktop', 'CFBundleExecutable': 'OpenRadio',
         'CFBundleIconFile': 'Radio.icns', 'CFBundlePackageType': 'APPL',
-        'CFBundleVersion': '2', 'CFBundleShortVersionString': '0.2.2',
+        'CFBundleVersion': '3', 'CFBundleShortVersionString': '0.2.3',
         'NSHighResolutionCapable': True, 'NSAppTransportSecurity': {'NSAllowsLocalNetworking': True},
     }
     if sys.argv[2]:
