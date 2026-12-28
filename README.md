@@ -25,6 +25,7 @@ Choose **arm64** for Apple silicon or **x86_64** for Intel. Double-click the ZIP
 drag **Open Radio.app** to Applications and open it. The app includes Python
 and stores its library in `~/Library/Application Support/Open Radio`.
 The builds use ad hoc signatures without Apple notarization. Gatekeeper may block opening them.
+If macOS blocks Open Radio, see [Apple’s guide to opening an app from an unidentified developer](https://support.apple.com/en-us/102445).
 
 ## Run from the source folder
 
