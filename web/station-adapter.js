@@ -80,6 +80,7 @@ const groups = [
     ['WEFUNK Radio','https://www.wefunkradio.com/radio/play','https://s-17.wefunkradio.com:8443/wefunk64.mp3'],
     ['Vintage Obscura Radio','https://vintageobscura.net/','https://radio.vintageobscura.net/stream'],
     ['CKUT 90.3 FM','https://ckut.ca/listen-live/','https://delray.ckut.ca:8001/903fm-192-stereo'],
+    ['Radio Pulsar (Poitiers)','https://www.radio-pulsar.org/','https://radiopulsar.ice.infomaniak.ch/radiopulsar-192.mp3'],
     ['Kiosk Radio','https://kioskradio.com/','https://kioskradiobxl.out.airtime.pro/kioskradiobxl_b']]}
 ];
 async function stationMetadata(source, signal) {
